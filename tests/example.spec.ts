@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import {faker} from "@faker-js/faker/locale/en";
 
 test('verify that application fields are in place', async ({ page }) => {
     await page.goto('https://loan-app.tallinn-learning.ee/small-loan');
@@ -19,18 +20,18 @@ test('verify apply for loan button scrolls back to top', async ({ page }) => {
     await expect (page.getByTestId('id-small-loan-calculator-field-amount')).toBeInViewport();
 });
 
-test('apply for a loan e2e flow', async ({ page }) => {
+test('verify loan application e2e', async ({ page }) => {
     await page.goto('https://loan-app.tallinn-learning.ee/small-loan');
     await page.getByTestId('id-small-loan-calculator-field-apply').click();
-    await expect (page.getByTestId('login-popup-continue-button')).toBeDisabled();
-    await page.getByTestId('login-popup-username-input').fill('aa');
-    await page.getByTestId('login-popup-password-input').fill('a');
+    await expect(page.getByTestId('login-popup-continue-button')).toBeDisabled();
+    await page.getByTestId('login-popup-username-input').fill(faker.internet.email());
+    await page.getByTestId('login-popup-password-input').fill('bbb');
     await page.getByTestId('login-popup-continue-button').click();
-    await expect (page.getByTestId('final-page-full-name')).toBeVisible();
-    await expect (page.getByTestId('final-page-communication-language')).toBeVisible();
+    await expect(page.getByTestId('final-page-full-name')).toBeVisible();
+    await expect(page.getByTestId('final-page-communication-language')).toBeVisible();
     await page.getByTestId('final-page-continue-button').click();
     await page.getByTestId('final-page-success-ok-button').click();
-    await expect (page.getByTestId('id-small-loan-calculator-field-amount')).toBeInViewport();
+    await expect(page.getByTestId('id-small-loan-calculator-field-amount')).toBeInViewport();
 });
 
 test('verify validation error for the amount field', async ({ page }) => {
